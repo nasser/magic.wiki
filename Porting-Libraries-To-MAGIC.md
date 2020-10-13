@@ -4,18 +4,20 @@ MAGIC is an implementation of the Clojure programming language that runs on the 
 
 MAGIC is a complicated project with many related projects and ideas. It is helpful to provide some definitions before diving in.
 
-- CLR — The Common Language Runtime. The Virtual Machine that runs C# code. Produced and maintained by Microsoft.
-- ClojureCLR — The official implementation of Clojure targeting the CLR, written in C#. Includes a compiler, data structures, and runtime functionality. Maintained by David Miller.
-- MAGIC — The Morgan And Grand Iron Clojure compiler. An implementation of a Clojure compiler written in Clojure targeting the C# runtime. Includes a small runtime written in C# and reuses the data structures and runtime functionality from ClojureCLR. Maintained by Ramsey Nasser.
-- Nostrand — A command line tool and REPL for Clojure on the CLR. Originally designed for ClojureCLR but now patched to support MAGIC as well.
+- [CLR](https://docs.microsoft.com/en-us/dotnet/framework/get-started/overview) — The Common Language Runtime. The Virtual Machine that runs C# code. Produced and maintained by Microsoft.
+- [ClojureCLR](https://github.com/clojure/clojure-clr) — The official implementation of Clojure targeting the CLR, written in C#. Includes a compiler, data structures, and runtime functionality. Maintained by [David Miller](https://github.com/dmiller).
+- [MAGIC](https://github.com/nasser/magic) — The Morgan And Grand Iron Clojure compiler. An implementation of a Clojure compiler written in Clojure targeting the C# runtime. Includes a small runtime written in C# and reuses the data structures and runtime functionality from ClojureCLR. Maintained by [Ramsey Nasser](https://github.com/nasser).
+- [Nostrand](https://github.com/nasser/nostrand) — A command line tool and REPL for Clojure on the CLR. Originally designed for ClojureCLR but now patched to support MAGIC as well. Maintained by [Ramsey Nasser](https://github.com/nasser).
 
 ## Install Nostrand
+These instructions are written for the [MAGIC/Nostrand integration preview](https://github.com/nasser/nostrand/releases/tag/preview-1). They will be updated as the MAGIC/Nostrand integration progresses. Follow the instructions on the [release page](https://github.com/nasser/nostrand/releases/tag/preview-1) to install the `nos` command before proceeding.
+
 
 ## Select Library
 
 The biggest difference between magic and ClojureJVM is the difference between the CLR and the JVM. The effort required to port libraries that make extensive use of interoperation with the JVM is going to be dominated by converting between Java and C# APIS. An ideal library for porting is one that is entirely or at least almost entirely pure Clojure with little interop. The opposite of that is a Clojure library that acts as a thin wrapper for a Java library.
 
-For this guide we will reporting the hiccup library as it is mostly pure Clojure but makes use of interop in a few places. The [diff of the port](https://github.com/nasser/hiccup-magic/commit/15b023522a8b65debd63b70a3290fca0558f7391?branch=15b023522a8b65debd63b70a3290fca0558f7391) will be useful to study, and the rest of this guide will walk you through how to approach a porting project like this. This port is not complete or perfect, but is meant to serves as an example of the intended workflow.
+For this guide we will porting the hiccup library as it is mostly pure Clojure but makes use of interop in a few places. The port lives at [nasser/hiccup-magic](https://github.com/nasser/hiccup-magic) and the [diff of the port](https://github.com/nasser/hiccup-magic/commit/15b023522a8b65debd63b70a3290fca0558f7391?branch=15b023522a8b65debd63b70a3290fca0558f7391) will be useful to study. The rest of this guide will walk you through how to approach a porting project like this. This port is not complete or perfect, but is meant to serves as an example of the intended workflow.
 
 Clone the repository of the library you are porting to your hard disk to begin making changes.
 
